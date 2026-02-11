@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowles Dashboard - Team Leader</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    html, body, * {
+        font-family: 'Raleway', sans-serif !important;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+
+    .nav-link {
+        transition: all 0.2s ease-in-out;
+        border-bottom: 1px solid #f3f4f6;
+    }
+    .nav-link:hover {
+        background-color: #f8fafc;
+        padding-left: 2.25rem;
+    }
+    .active-link {
+        border-right: 4px solid #2563eb;
+        background-color: #eff6ff;
+        color: #2563eb;
+        font-weight: 600;
+    }
+</style>
+</head>
+
+<body class="bg-[#E2E8F0] h-screen flex overflow-hidden">
+
+<!-- Sidebar -->
+<aside class="w-72 bg-white flex flex-col shadow-xl z-20 fixed h-full">
+    <div class="py-5 flex flex-col items-center border-b border-gray-100">
+        <div class="w-32 h-32 overflow-hidden mb-3">
+            <img src="knowles.png" alt="Logo" class="w-full h-full object-cover">
+        </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto">
+        <a href="homepage.html" class="nav-link active-link flex items-center px-8 py-5 text-sm">Dashboard</a>
+        <a href="attendance.html" class="nav-link flex items-center px-8 py-5 text-sm text-gray-500">Attendance</a>
+        <a href="teamprogress.html" class="nav-link flex items-center px-8 py-5 text-sm text-gray-500">Team Progress</a>
+        <a href="#" class="nav-link flex items-center px-8 py-5 text-sm text-gray-500">Task Assignment</a>
+        <a href="#" class="nav-link flex items-center px-8 py-5 text-sm text-gray-500">Progress Report</a>
+        <a href="#" class="nav-link flex items-center px-8 py-5 text-sm text-gray-500">Leave Application</a>
+    </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-gradient-to-b from-[#b7ccdf] to-white ml-72">
+
+<header class="bg-[#6796BF] shadow-md p-4 sticky top-0 z-20 flex justify-end items-center">
+    <div class="flex items-center gap-4">
+        <div class="relative">
+            <img src="https://i.pravatar.cc/150?u=mike" class="w-10 h-10 rounded-full border-2 border-white">
+            <div class="absolute top-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+        </div>
+        <span class="text-sm font-bold text-slate-800">John Doe</span>
+    </div>
+</header>
+
+<header class="pt-12 pb-24 px-20">
+    <h2 class="text-4xl font-extrabold text-slate-900 tracking-tight">
+        Welcome Team Leader!
+    </h2>
+</header>
+
+<div class="px-12 -mt-14 flex gap-8 pb-10">
+
+<!-- LEFT -->
+<div class="flex-[3] flex flex-col gap-8">
+
+<!-- TABLE -->
+<div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+    <div class="py-6 text-center border-b font-extrabold text-xs tracking-[0.2em]">
+TEAM OVERVIEW
+</div>
+
+    <table class="w-full text-left">
+        <thead class="text-xs font-extrabold bg-gray-50">
+            <tr>
+                <th class="px-8 py-2">Name</th>
+                <th class="px-8 py-2">Attendance</th>
+                <th class="px-8 py-2">Current Task</th>
+                <th class="px-8 py-2">Task Progress</th>
+            </tr>
+        </thead>
+        <tbody id="overviewBody" class="divide-y"></tbody>
+    </table>
+</div>
+
+<!-- STATS -->
+<div class="grid grid-cols-2 gap-8">
+    <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-col items-center space-y-5">
+        <div class="relative w-20 h-20">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="#f1f5f9" stroke-width="3"/>
+                <circle id="teamCircle" cx="18" cy="18" r="16" fill="none" stroke="#475569" stroke-width="3"
+        stroke-dasharray="25,100" stroke-linecap="round"/>
+            </svg>
+          <div id="teamPercent" class="absolute inset-0 flex items-center justify-center text-2xl font-extrabold">
+25%
+</div>
+        </div>
+        <p class="text-xs font-extrabold tracking-[0.2em]">TEAM PRODUCTIVITY</p>
+    </div>
+
+    <div class="bg-white p-10 rounded-2xl shadow-lg flex flex-col items-center space-y-5">
+      
+<svg xmlns="http://www.w3.org/2000/svg"
+class="w-14 h-14 text-slate-700"
+fill="none" viewBox="0 0 24 24"
+stroke="currentColor" stroke-width="1">
+
+<path stroke-linecap="round" stroke-linejoin="round"
+d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+
+<path stroke-linecap="round" stroke-linejoin="round"
+d="M14 2v6h6"/>
+
+</svg>
+
+        <p class="pt-3 text-xs font-extrabold tracking-[0.2em]">
+PENDING: <span id="pendingTasks" class="text-slate-900">24</span>
+        </p>
+    </div>
+</div>
+</div>
+
+<!-- RIGHT -->
+<aside class="flex-1 min-w-[320px]">
+<div class="bg-white rounded-2xl shadow-lg p-6 h-full">
+
+<h3 class="font-extrabold text-xl mb-4">Contact</h3>
+
+<input id="searchContact"
+type="text"
+placeholder="Search Contact"
+class="w-full rounded-xl border px-5 py-3 mb-4 text-sm">
+
+<div id="contactList" class="space-y-3"></div>
+
+
+</div>
+</aside>
+
+</div>
+</main>
+
+<!-- MODAL OVERLAY -->
+<div id="overviewModal"
+class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden z-50 flex items-center justify-center">
+
+<div class="bg-white w-[950px] rounded-2xl shadow-2xl relative">
+
+<button id="closeOverview"
+class="absolute top-4 right-4 text-gray-400 hover:text-black text-xl">✕</button>
+
+<div class="p-5 border-b font-extrabold text-lg">
+Intern Overview
+</div>
+
+<div class="p-6 space-y-6">
+
+<!-- TOP -->
+<div class="flex justify-between items-start">
+
+<!-- LEFT -->
+<div class="flex gap-4">
+<img src="https://i.pravatar.cc/150?u=mike"
+class="w-14 h-14 rounded-full">
+
+<div class="text-xs space-y-1">
+<p class="font-bold text-sm">John Doe</p>
+<p>Current Shift Duration: <b>5 hr 00 m</b></p>
+<p>Shift: 9:00 AM - 6:00 PM | Mon - Fri</p>
+<p>Status: <span class="text-green-600 font-semibold">On Shift</span></p>
+</div>
+</div>
+
+<!-- RIGHT -->
+<div class="text-xs text-right space-y-1">
+<p class="font-bold text-sm">Tuesday, February 3, 2026</p>
+<p>Day Started: January 26, 2026</p>
+<p>Team: Sancy’s Team</p>
+<p>Target Hours: 600hrs</p>
+<p>Remaining Hours: 552hrs</p>
+</div>
+
+</div>
+
+<!-- TABLE -->
+<div class="border rounded-xl overflow-hidden">
+
+<table class="w-full text-xs text-center">
+<thead class="text-xs font-extrabold bg-gray-50">
+<tr>
+<th class="p-3">Date</th>
+<th class="p-3">Time IN</th>
+<th class="p-3">Time OUT</th>
+<th class="p-3">Total Hours</th>
+<th class="p-3">Status</th>
+</tr>
+</thead>
+
+<tbody id="internBody" class="divide-y">
+
+
+
+
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+</div>
+</div>
+<script>
+// ================= DATABASE =================
+
+const interns = [
+{
+name:"John Doe",
+role:"Leader",
+online:true,
+attendance:"Present",
+task:"Editing",
+progress:"5/14",
+overview:{
+shift:"9:00 AM - 6:00 PM | Mon - Fri",
+started:"January 26, 2026",
+team:"Sancy’s Team",
+target:"600hrs",
+remaining:"552hrs"
+},
+records:[
+{date:"Feb 02",in:"08:57 AM",out:"06:00 PM",hours:"8.2 Hrs",status:"Present"},
+{date:"Feb 03",in:"08:58 AM",out:"06:00 PM",hours:"8.2 Hrs",status:"Present"}
+]
+},
+
+{
+name:"Mark Doe",
+role:"Monitoring",
+online:true,
+attendance:"Present",
+task:"Designing",
+progress:"3/14",
+overview:{
+shift:"10:00 AM - 7:00 PM | Mon - Fri",
+started:"February 1, 2026",
+team:"Creative Team",
+target:"500hrs",
+remaining:"470hrs"
+},
+records:[
+{date:"Feb 02",in:"09:01 AM",out:"06:05 PM",hours:"8.1 Hrs",status:"Present"},
+{date:"Feb 03",in:"09:00 AM",out:"06:00 PM",hours:"8.0 Hrs",status:"Present"}
+]
+},
+
+{
+name:"Sam Doe",
+role:"Intern",
+online:false,
+attendance:"Present",
+task:"Designing",
+progress:"7/14",
+overview:{
+shift:"10:00 AM - 7:00 PM | Mon - Fri",
+started:"February 1, 2026",
+team:"Creative Team",
+target:"500hrs",
+remaining:"470hrs"
+},
+records:[
+{date:"Feb 02",in:"09:01 AM",out:"06:05 PM",hours:"8.1 Hrs",status:"Present"},
+{date:"Feb 03",in:"09:00 AM",out:"06:00 PM",hours:"8.0 Hrs",status:"Present"}
+]
+}
+];
+
+// ================= ELEMENTS =================
+
+const overviewBody = document.getElementById("overviewBody");
+const internBody = document.getElementById("internBody");
+const modal = document.getElementById("overviewModal");
+const closeBtn = document.getElementById("closeOverview");
+const modalHeader = document.querySelector("#overviewModal .border-b");
+const internName = document.querySelector("#overviewModal .font-bold.text-sm");
+const rightPanel = document.querySelector("#overviewModal .text-right");
+
+const contactList = document.getElementById("contactList");
+const search = document.getElementById("searchContact");
+
+// ================= TEAM OVERVIEW =================
+
+overviewBody.innerHTML = "";
+
+interns.forEach((i,index)=>{
+
+overviewBody.innerHTML += `
+<tr onclick="openIntern(${index})" class="hover:bg-blue-50/40 cursor-pointer">
+<td class="px-8 py-6 text-sm font-semibold">${i.name}</td>
+<td class="px-8 py-6 text-sm">${i.attendance}</td>
+<td class="px-8 py-6 text-sm">${i.task}</td>
+<td class="px-8 py-6 text-sm font-bold text-green-600">${i.progress}</td>
+</tr>
+`;
+
+});
+
+// ================= MODAL =================
+
+function openIntern(index){
+
+const intern = interns[index];
+
+modalHeader.innerText = intern.name + " — Intern Overview";
+internName.innerText = intern.name;
+
+rightPanel.innerHTML = `
+<p class="font-bold text-sm">Tuesday, February 3, 2026</p>
+<p>Day Started: ${intern.overview.started}</p>
+<p>Team: ${intern.overview.team}</p>
+<p>Target Hours: ${intern.overview.target}</p>
+<p>Remaining Hours: ${intern.overview.remaining}</p>
+`;
+
+internBody.innerHTML = "";
+
+intern.records.forEach(r=>{
+
+internBody.innerHTML += `
+<tr>
+<td class="p-3">${r.date}</td>
+<td class="p-3">${r.in}</td>
+<td class="p-3">${r.out}</td>
+<td class="p-3">${r.hours}</td>
+<td class="p-3 text-green-600 font-semibold">${r.status}</td>
+</tr>
+`;
+
+});
+
+modal.classList.remove("hidden");
+}
+
+closeBtn.onclick = ()=> modal.classList.add("hidden");
+
+// ================= PRODUCTIVITY =================
+
+let done = 0;
+let total = 0;
+
+interns.forEach(i=>{
+const [d,t] = i.progress.split("/");
+done += +d;
+total += +t;
+});
+
+const percent = Math.round((done / total) * 100);
+const pending = total - done;
+
+document.getElementById("teamPercent").innerText = percent+"%";
+document.getElementById("pendingTasks").innerText = pending;
+
+document.getElementById("teamCircle")
+.setAttribute("stroke-dasharray", `${percent},100`);
+
+// ================= CONTACT PANEL =================
+
+function renderContacts(data){
+
+contactList.innerHTML = "";
+
+data.forEach((p,i)=>{
+
+contactList.innerHTML += `
+<div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-2 hover:bg-slate-100 cursor-pointer">
+
+<div class="flex items-center gap-3">
+
+<div class="relative">
+<img src="https://i.pravatar.cc/150?u=${i}" class="w-8 h-8 rounded-full">
+
+<div class="absolute top-0 right-0 w-2.5 h-2.5 ${p.online?"bg-green-500":"bg-gray-400"} border-2 border-white rounded-full"></div>
+</div>
+
+<div>
+<p class="text-xs font-semibold">${p.name}</p>
+<p class="text-[10px] text-slate-400">${p.role}</p>
+</div>
+
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+class="w-4 h-4 text-slate-400 hover:text-blue-600 transition"
+fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 8h18a2 2 0 002-2V6a2 2 0 00-2-2H3a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+
+</svg>
+
+</div>
+`;
+
+});
+}
+
+renderContacts(interns);
+
+// ================= SEARCH =================
+
+search.addEventListener("input",()=>{
+
+const value = search.value.toLowerCase();
+
+const filtered = interns.filter(i =>
+i.name.toLowerCase().includes(value) ||
+i.role.toLowerCase().includes(value)
+);
+
+renderContacts(filtered);
+
+});
+</script>
+
+</body>
+</html>
